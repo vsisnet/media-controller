@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediaController v0.1.0</title>
+  <link rel="stylesheet" href="fonts/fontello.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body vbox>
+  <!-- Header -->
+  <div id="header" hbox align="center">
+    <div id="title" flex="1">MediaController</div>
+    <input data-cmd="pin" type="button" id="pin-btn" value="PIN" title="Keep extension on top">
+    <a href="https://github.com/letr0ngvang" target="_blank" id="docs-link" title="Documentation">Docs</a>
+  </div>
+
+  <!-- URL Input Section (Always visible initially) -->
+  <div id="url-section">
+    <div id="url-input-container" hbox align="center">
+      <input type="url" id="url-input" placeholder="Enter URL (e.g., facebook.com, youtube.com)" style="flex: 1;">
+      <input data-cmd="navigate" type="button" value="Go" id="go-btn">
+    </div>
+    <div id="url-status">Enter URL and press Enter or click Go to start</div>
+  </div>
+
+  <!-- Mode Selection (Hidden initially) -->
+  <div id="mode-section" style="display: none;">
+    <div id="mode-selector" hbox>
+      <input data-cmd="mode-fetch-all" type="button" value="Fetch All" class="mode-btn active">
+      <input data-cmd="mode-inspect" type="button" value="Inspect Mode" class="mode-btn">
+    </div>
+  </div>
+
+  <!-- Control Buttons (Hidden initially) -->
+  <div id="controls" style="display: none;">
+    <!-- Mode-specific primary button -->
+    <div id="primary-controls" hbox>
+      <input data-cmd="toggle-monitor" type="button" value="Start" id="monitor-btn" flex="1" style="display: none;">
+      <input data-cmd="toggle-inspect" type="button" value="Inspect Component" id="inspect-btn" flex="1" style="display: none;">
+    </div>
+    
+    <!-- Common action buttons -->
+    <div id="action-controls" hbox>
+      <input data-cmd="download-browser" type="button" disabled=true value="Download" flex="1">
+      <input data-cmd="copy-links" type="button" disabled=true value="Copy Links" flex="1">
+      <input data-cmd="clear" type="button" value="Clear List" flex="1">
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div id="stats-section" style="display: none;">
+    <div id="stats-bar" hbox align="center">
+      <span id="stats">0/0</span>
+      <span id="status-text" flex="1"></span>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div id="filters" style="display: none;">
+    <label><input type="checkbox" value="all_files" checked><span>All files</span></label>
+    <label><input type="checkbox" value="applications"><span>Application</span></label>
+    <label><input type="checkbox" value="images"><span>Image</span></label>
+    <label><input type="checkbox" value="videos"><span>Video</span></label>
+    <label><input type="checkbox" value="audios"><span>Audio</span></label>
+    <label><input type="checkbox" value="archives"><span>Archive</span></label>
+    <label><input type="checkbox" value="documents"><span>Document</span></label>
+    <input type="text" id="regexp-filter" placeholder="RegExp matching">
+  </div>
+
+  <!-- Links Header -->
+  <div id="links-head" style="display: none;">
+    <table>
+      <colgroup>
+        <col width="30">
+        <col width="100">
+        <col width="100">
+        <col>
+        <col width="100">
+        <col width="10%">
+        <col width="80">
+      </colgroup>
+      <thead>
+        <th data-cmd="toggle-select">▾</th>
+        <th data-cmd="toggle-filter"><span>Type (all)</span> ▾</th>
+        <th data-cmd="toggle-size"><span>Size (all)</span> ▾</th>
+        <th>Link</th>
+        <th>Timestamp</th>
+        <th>Filename</th>
+        <th>Source</th>
+      </thead>
+    </table>
+    <ul type="select">
+      <li data-cmd="select-all">Select all</li>
+      <li data-cmd="select-image">Select all images</li>
+      <li data-cmd="select-video">Select all videos</li>
+      <li data-cmd="select-audio">Select all audios</li>
+      <li data-cmd="select-application">Select all applications</li>
+      <li data-cmd="select-none">Select none</li>
+    </ul>
+    <ul type="filter">
+      <li data-cmd="filter-all">Type (all)</li>
+      <li data-cmd="filter-media">Type (media)</li>
+      <li data-cmd="filter-video">Type (video)</li>
+      <li data-cmd="filter-audio">Type (audio)</li>
+      <li data-cmd="filter-image">Type (image)</li>
+      <li data-cmd="filter-application">Type (application)</li>
+    </ul>
+    <ul type="size">
+      <li data-cmd="size-all">Size (all)</li>
+      <li data-cmd="size-100k">Size (>100K)</li>
+      <li data-cmd="size-1m">Size (>1M)</li>
+      <li data-cmd="size-10m">Size (>10M)</li>
+    </ul>
+  </div>
+
+  <!-- Links List -->
+  <div id="links" style="display: none;">
+    <table>
+      <colgroup>
+        <col width="30">
+        <col width="100">
+        <col width="100">
+        <col>
+        <col width="100">
+        <col width="10%">
+        <col width="80">
+      </colgroup>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Hidden template -->
+  <div style="display: none;">
+    <table id="tr">
+      <tbody>
+        <tr>
+          <td><input type="checkbox"></td>
+          <td></td>
+          <td></td>
+          <td>-</td>
+          <td></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="elements.js"></script>
+  <script src="persist.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
