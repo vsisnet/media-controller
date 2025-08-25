@@ -30,4 +30,8 @@
   <img src="https://github.com/user-attachments/assets/7f6db7e3-0196-4f88-b0a4-86632ca8b510" width="700"/>
 </p>
 
-2. ...
+2. Paste or manually enter the URL.
+3. Wait for the magic to happen!
+
+
+## Disclaimer
